@@ -317,7 +317,7 @@ This repo was migrated off `setup.py` / `.flake8` / `mypy.ini` to a single **pyp
 - **Do NOT re-add `setup.py`** — with setuptools>=61 it conflicts with `[project]` on duplicated metadata.
 - **PEP 625**: the sdist is now underscore-normalised (`ondewo_<name>-<v>.tar.gz`); anything that greps the tarball name by hand must use underscores.
 - The version-bump release target edits the version in **pyproject.toml** (not setup.py); the release stages `pyproject.toml uv.lock`.
-- **CI installs `portaudio19-dev`** — `pyaudio`/`pysoundio` (pulled transitively via the s2t/t2s clients in the dev extra) build from source and need PortAudio headers.
+- **The audio libraries are the `examples` extra, not `dev`.** `pyaudio`, `pysoundio` and `SoundFile` are used only by `examples/streamer.py` and the tutorial notebook, and `pyaudio` builds from source against the PortAudio headers (`portaudio19-dev`). CI and the release install `dev` only, so neither needs any audio library; never move them back into `dev`.
 
 ## uv migration — completed conversion (this session)
 

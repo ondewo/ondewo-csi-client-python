@@ -60,15 +60,18 @@ dev = [
     "pre-commit",
     "pytest",
     "ruff",
-    "SoundFile>=0.10.3.post1",
-    "pyaudio>=0.2.12",
-    "pysoundio>=1.1.0",
     "python-dotenv",
     "setuptools",
     "typing_extensions",
     "types-requests",
     "pytest-cov",
     "pytest-asyncio",
+]
+# The audio libraries of examples/streamer.py and the tutorial notebook. pyaudio builds from source against the PortAudio headers (portaudio19-dev), so they stay out of `dev`, which CI and the release install.
+examples = [
+    "SoundFile>=0.10.3.post1",
+    "pyaudio>=0.2.12",
+    "pysoundio>=1.1.0",
 ]
 
 [project.urls]

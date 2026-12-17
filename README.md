@@ -113,7 +113,7 @@ It will generate a `_pb2.py`, `_pb2.pyi` and `_pb2_grpc.py` file for every `.pro
 
 ## Examples
 
-The `/examples` folder provides a possible implementation of this library. To run an example, simply execute it like any other python file. Most examples load a JSON `ClientConfig` (see `examples/configs/`); `keycloak_auth_example.py` instead builds the config inline from environment variables. Authentication uses the Keycloak headless offline-token flow: the client logs in once and sends the auto-refreshed access token as `Authorization: Bearer <jwt>` on every RPC (the legacy `http_token` / `cai-token` HTTP-Basic login has been removed). The config fields are:
+The `/examples` folder provides a possible implementation of this library. To run an example, simply execute it like any other python file. The audio examples (`speech2speech_example.py`, `speech2speech_with_hangup_example.py`) and the tutorials need the `examples` extra (`pip install ondewo-csi-client[examples]`, or `uv sync --extra dev --extra examples` in this repository); its `pyaudio` builds against the PortAudio headers (`portaudio19-dev` on Debian and Ubuntu). Most examples load a JSON `ClientConfig` (see `examples/configs/`); `keycloak_auth_example.py` instead builds the config inline from environment variables. Authentication uses the Keycloak headless offline-token flow: the client logs in once and sends the auto-refreshed access token as `Authorization: Bearer <jwt>` on every RPC (the legacy `http_token` / `cai-token` HTTP-Basic login has been removed). The config fields are:
 
 - host `// The hostname of the Server - e.g. 127.0.0.1`
 - port `// Port of the Server - e.g. 6600`

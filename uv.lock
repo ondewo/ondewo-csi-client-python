@@ -2525,17 +2525,19 @@ dev = [
     { name = "mypy" },
     { name = "mypy-protobuf" },
     { name = "pre-commit" },
-    { name = "pyaudio" },
-    { name = "pysoundio" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
     { name = "pytest-cov" },
     { name = "python-dotenv" },
     { name = "ruff" },
     { name = "setuptools" },
-    { name = "soundfile" },
     { name = "types-requests" },
     { name = "typing-extensions" },
+]
+examples = [
+    { name = "pyaudio" },
+    { name = "pysoundio" },
+    { name = "soundfile" },
 ]
 
 [package.metadata]
@@ -2557,8 +2559,8 @@ requires-dist = [
     { name = "ondewo-t2s-client", specifier = ">=6.7.0,<7" },
     { name = "pre-commit", marker = "extra == 'dev'" },
     { name = "protobuf", specifier = ">=7.35.1,<8" },
-    { name = "pyaudio", marker = "extra == 'dev'", specifier = ">=0.2.12" },
-    { name = "pysoundio", marker = "extra == 'dev'", specifier = ">=1.1.0" },
+    { name = "pyaudio", marker = "extra == 'examples'", specifier = ">=0.2.12" },
+    { name = "pysoundio", marker = "extra == 'examples'", specifier = ">=1.1.0" },
     { name = "pytest", marker = "extra == 'dev'" },
     { name = "pytest-asyncio", marker = "extra == 'dev'" },
     { name = "pytest-cov", marker = "extra == 'dev'" },
@@ -2567,11 +2569,11 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'dev'" },
     { name = "setuptools" },
     { name = "setuptools", marker = "extra == 'dev'" },
-    { name = "soundfile", marker = "extra == 'dev'", specifier = ">=0.10.3.post1" },
+    { name = "soundfile", marker = "extra == 'examples'", specifier = ">=0.10.3.post1" },
     { name = "types-requests", marker = "extra == 'dev'" },
     { name = "typing-extensions", marker = "extra == 'dev'" },
 ]
-provides-extras = ["dev"]
+provides-extras = ["dev", "examples"]
 
 [[package]]
 name = "ondewo-nlu-client"
