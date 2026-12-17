@@ -223,8 +223,8 @@ so those CLI arguments are the entire configuration. Two consequences, both meas
 ## What this package actually ships (and what it does not)
 
 This client installs **`ondewo/csi` only**. It contains **no** `ondewo/nlu`, `ondewo/s2t` or
-`ondewo/t2s` `*_pb2` modules — `pyproject.toml` declares `ondewo-nlu-client>=7.0.4,<7.1.0`,
-`ondewo-s2t-client>=7.4.2,<7.5.0` and `ondewo-t2s-client>=6.6.3,<6.7.0`, and the csi protos
+`ondewo/t2s` `*_pb2` modules — `pyproject.toml` declares `ondewo-nlu-client>=7.4,<8`,
+`ondewo-s2t-client>=7.6.0,<8` and `ondewo-t2s-client>=6.7.0,<7`, and the csi protos
 reference those packages' descriptors at import time. Verified against the installed
 `.dist-info/RECORD`: this dist claims zero files under `ondewo/nlu/`.
 `tests/unit/client/test_proto_descriptor_pool.py` holds that line at test time: it imports the csi,
@@ -253,10 +253,7 @@ to cross it. **5.4.4 replaces that exact pin with `>=7.0.4,<7.1.0`**, which make
 resolver, so a genuinely incompatible nlu-client would install without complaint and fail at import or at
 descriptor registration.
 
-The range narrows that propagation rather than ending it. A sibling **patch** release now reaches consumers with
-no release here at all. A sibling **minor** — nlu `7.1.0`, s2t `7.5.0`, t2s `6.7.0` — still makes every consumer
-unresolvable until this file moves, and that is deliberate: a minor is where a new proto generation would
-plausibly land, so it should force a decision rather than resolve silently.
+Each range admits the whole major of its sibling, so a sibling patch or minor release reaches consumers with no release here at all, and ondewo-csi-api releases this client without a change in this repository. `conversation_pb2.py` uses only five sibling messages by name (nlu `Context` and `DetectIntentResponse`, s2t `TranscribeRequestConfig`, t2s `RequestConfig` and `SynthesizeResponse`), and every 7.x nlu, 7.x s2t and 6.x t2s release has all five. A sibling **major** still makes every consumer unresolvable until this file moves: a major is where one of the five could be removed or renamed, so it forces a decision.
 
 ## Jenkins — never trigger a multibranch scan or branch indexing
 
@@ -420,21 +417,7 @@ there is no `asyncio_mode` setting in `pyproject.toml`). Construct clients with 
 
 ## Bumping the ondewo client dependencies — measure, don't assume
 
-The three sibling clients are each pinned to a **single minor** (`ondewo-nlu-client>=7.0.4,<7.1.0`,
-`ondewo-s2t-client>=7.4.2,<7.5.0`, `ondewo-t2s-client>=6.6.3,<6.7.0`), so widening a bound is a decision, not
-a chore. Before moving one, prove the new wheel is the same api generation instead of trusting the version
-number:
-
-```bash
-# unzip both wheels, then:
-diff -rq x-<old>/ondewo x-<new>/ondewo    # must be empty
-```
-
-A patch bump that is byte-identical under `ondewo/` (7.0.2 → 7.0.3 → 7.0.4 all were — the only difference
-in the whole distribution was the `Version:` line and the `.dist-info` directory name) is safe: the proto
-alignment the pin exists to protect is unchanged. If the trees differ at all, that justification is void.
-This is also why the upper bound stops at the minor: every patch bump measured so far has been provably inert
-under `ondewo/`, and no minor bump has been.
+The three sibling clients are each admitted up to their next major (`ondewo-nlu-client>=7.4,<8`, `ondewo-s2t-client>=7.6.0,<8`, `ondewo-t2s-client>=6.7.0,<7`), so a sibling minor needs nothing here. Moving a bound to a new major is a decision: install the new wheels and run the gate above, because importing `conversation_pb2.py` fails as soon as one of the five sibling messages it uses is gone.
 
 Check the sibling wheels too — `ondewo-s2t-client` and `ondewo-t2s-client` must ship only `ondewo/s2t` and
 `ondewo/t2s`. The day one of them starts vendoring `ondewo/nlu`, this package gets the duplicate-file

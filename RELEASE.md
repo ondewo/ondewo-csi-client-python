@@ -2,6 +2,15 @@
 
 *****************
 
+## Release ONDEWO CSI Python Client 5.10.0
+
+### Improvements
+
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) Generated from ondewo-csi-api 5.10.0, which vendors ondewo-nlu-api 7.8.0, ondewo-s2t-api 7.8.0 and ondewo-t2s-api 6.8.0. No message of `ondewo/csi` changed, so the generated code is unchanged.
+* [[OND236-120]](https://ondewo.atlassian.net/browse/OND236-120) Widens the dependency ranges to the next major: `ondewo-nlu-client>=7.4,<8`, `ondewo-s2t-client>=7.6.0,<8` and `ondewo-t2s-client>=6.7.0,<7`. The generated code uses five messages of these APIs by name, and every release of their current majors has all five, so a minor release of one of them no longer needs a release of this client. Tested with ondewo-nlu-client 7.8.0, ondewo-s2t-client 7.8.0 and ondewo-t2s-client 6.8.0.
+
+*****************
+
 ## Release ONDEWO CSI Python Client 5.9.3
 
 ### Improvements

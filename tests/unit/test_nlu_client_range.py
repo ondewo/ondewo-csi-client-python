@@ -11,12 +11,12 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-"""The declared ``ondewo-nlu-client`` range admits the 7.7 line and stops before the next minor.
+"""The declared ranges of the three sibling clients admit their whole major and stop before the next one.
 
-This package is the only edge in ondewo-vtsi's locked graph that requires nlu-client, so its range decides what
-every consumer can resolve: ondewo-csi, ondewo-sip and ondewo-vtsi move to nlu-client 7.6.0 (the warm-transfer intro
-RPCs) and then to 7.7.0 (the typed session-step interruption and the aligned heard-text precisions), and a cap
-below it makes all three unresolvable. A sibling MINOR still has to force a decision here.
+The generated conversation_pb2.py uses five messages of ondewo-nlu-api, ondewo-s2t-api and ondewo-t2s-api by name,
+and every release of their current majors has all five, so a sibling minor needs no release of this repository.
+ondewo-csi, ondewo-sip and ondewo-vtsi resolve the sibling clients through these ranges, so a cap below the newest
+minor makes all three unresolvable. A sibling MAJOR still has to force a decision here.
 """
 
 import tomllib
@@ -29,9 +29,13 @@ from packaging.requirements import Requirement
 REPO_ROOT: Path = Path(__file__).resolve().parents[2]
 
 
-def _nlu_client_requirement() -> Requirement:
+def _requirement(name: str) -> Requirement:
     """
-    Read the one ``ondewo-nlu-client`` requirement of ``[project.dependencies]``.
+    Read the one requirement of ``[project.dependencies]`` with the given name.
+
+    Args:
+        name (str):
+            The distribution name, e.g. ``ondewo-nlu-client``.
 
     Returns:
         Requirement:
@@ -40,50 +44,41 @@ def _nlu_client_requirement() -> Requirement:
     dependencies: List[str] = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
         "dependencies"
     ]
-    requirements: List[Requirement] = [
-        Requirement(line) for line in dependencies if Requirement(line).name == "ondewo-nlu-client"
-    ]
-    assert len(requirements) == 1, f"expected one ondewo-nlu-client requirement, found {requirements}"
+    requirements: List[Requirement] = [Requirement(line) for line in dependencies if Requirement(line).name == name]
+    assert len(requirements) == 1, f"expected one {name} requirement, found {requirements}"
     return requirements[0]
 
 
-@pytest.mark.parametrize("version", ["7.4.0", "7.5.0", "7.5.9", "7.6.0", "7.6.3", "7.7.0", "7.7.4"])
-def test_the_range_admits(version: str) -> None:
-    """The 7.4 to 7.7 lines all serve the generated code, which imports only nlu-api 7.4.0 messages."""
-    assert _nlu_client_requirement().specifier.contains(version)
+@pytest.mark.parametrize(
+    ("name", "version"),
+    [
+        ("ondewo-nlu-client", "7.4.0"),
+        ("ondewo-nlu-client", "7.8.0"),
+        ("ondewo-nlu-client", "7.99.0"),
+        ("ondewo-s2t-client", "7.6.0"),
+        ("ondewo-s2t-client", "7.8.0"),
+        ("ondewo-s2t-client", "7.99.0"),
+        ("ondewo-t2s-client", "6.7.0"),
+        ("ondewo-t2s-client", "6.8.0"),
+        ("ondewo-t2s-client", "6.99.0"),
+    ],
+)
+def test_the_range_admits(name: str, version: str) -> None:
+    """From its floor on, every minor of the sibling's current major serves the generated code."""
+    assert _requirement(name).specifier.contains(version)
 
 
-@pytest.mark.parametrize("version", ["7.3.9", "7.8.0", "8.0.0"])
-def test_the_range_refuses(version: str) -> None:
-    """Below the 7.4 floor, and from the next minor on, the range refuses."""
-    assert not _nlu_client_requirement().specifier.contains(version)
-
-
-def _t2s_client_requirement() -> Requirement:
-    """
-    Read the one ``ondewo-t2s-client`` requirement of ``[project.dependencies]``.
-
-    Returns:
-        Requirement:
-            The parsed requirement.
-    """
-    dependencies: List[str] = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"][
-        "dependencies"
-    ]
-    requirements: List[Requirement] = [
-        Requirement(line) for line in dependencies if Requirement(line).name == "ondewo-t2s-client"
-    ]
-    assert len(requirements) == 1, f"expected one ondewo-t2s-client requirement, found {requirements}"
-    return requirements[0]
-
-
-@pytest.mark.parametrize("version", ["6.7.0", "6.7.2", "6.8.0", "6.8.3"])
-def test_the_t2s_range_admits(version: str) -> None:
-    """The 6.7 and 6.8 lines (6.8.0 adds response-only text spans and word timings) both serve the generated code."""
-    assert _t2s_client_requirement().specifier.contains(version)
-
-
-@pytest.mark.parametrize("version", ["6.6.9", "6.9.0"])
-def test_the_t2s_range_refuses(version: str) -> None:
-    """Below the 6.7 floor, and from the next minor on, the range refuses."""
-    assert not _t2s_client_requirement().specifier.contains(version)
+@pytest.mark.parametrize(
+    ("name", "version"),
+    [
+        ("ondewo-nlu-client", "7.3.9"),
+        ("ondewo-nlu-client", "8.0.0"),
+        ("ondewo-s2t-client", "7.5.9"),
+        ("ondewo-s2t-client", "8.0.0"),
+        ("ondewo-t2s-client", "6.6.9"),
+        ("ondewo-t2s-client", "7.0.0"),
+    ],
+)
+def test_the_range_refuses(name: str, version: str) -> None:
+    """Below the floor, and from the next major on, the range refuses."""
+    assert not _requirement(name).specifier.contains(version)
