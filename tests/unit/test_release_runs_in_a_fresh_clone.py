@@ -283,7 +283,7 @@ def test_a_dry_run_of_ondewo_release_clones_and_reads_nothing(tmp_path: Path) ->
     completed = _make_dry_run(tmp_path, "ondewo_release", "DEVOPS_ACCOUNT_DIR=/nonexistent/ondewo-devops-accounts")
     assert completed.returncode == 0, completed.stderr
     assert not (tmp_path / "git.calls").exists(), (tmp_path / "git.calls").read_text(encoding="utf-8")
-    assert "git clone -q --depth 1 git@bitbucket.org:ondewo/ondewo-devops-accounts.git" in completed.stdout
+    assert "git clone -q --depth 1 git@ssh.bitbucket.org:ondewo/ondewo-devops-accounts.git" in completed.stdout
     assert completed.stdout.rstrip().endswith("make release")
 
 

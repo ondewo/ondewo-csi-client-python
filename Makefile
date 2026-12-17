@@ -439,7 +439,7 @@ ondewo_release: spc ## Release with credentials from devops-accounts repo (DEVOP
 	else \
 		owned="$$(mktemp -d)"; \
 		accounts="$$owned/${DEVOPS_ACCOUNT_GIT}"; \
-		git clone -q --depth 1 git@bitbucket.org:ondewo/${DEVOPS_ACCOUNT_GIT}.git "$$accounts"; \
+		git clone -q --depth 1 git@ssh.bitbucket.org:ondewo/${DEVOPS_ACCOUNT_GIT}.git "$$accounts"; \
 	fi; \
 	set -a; \
 	eval "$$(grep -h -E '^(GITHUB_GH_TOKEN|PYPI_USERNAME|PYPI_PASSWORD)=' \
